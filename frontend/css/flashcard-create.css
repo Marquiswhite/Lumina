@@ -1,0 +1,231 @@
+/**
+ * 新建闪卡页面样式
+ */
+
+/* 页面布局 */
+.create-page {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* 返回导航 */
+.back-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 24px;
+    transition: var(--transition);
+}
+
+.back-nav:hover {
+    color: var(--primary-color);
+}
+
+.back-nav .material-icons-outlined {
+    font-size: 20px;
+}
+
+/* 创建表单卡片 */
+.create-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.create-card-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(135deg, var(--primary-light), #fff);
+}
+
+.create-card-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.create-card-title .material-icons-outlined {
+    color: var(--primary-color);
+}
+
+.create-card-body {
+    padding: 24px;
+}
+
+/* 表单组 */
+.form-section {
+    margin-bottom: 32px;
+}
+
+.form-section:last-child {
+    margin-bottom: 0;
+}
+
+.form-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-section-title .material-icons-outlined {
+    font-size: 18px;
+    color: var(--primary-color);
+}
+
+/* 闪卡组选择 */
+.deck-selector {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.deck-selector-select {
+    flex: 1;
+}
+
+.deck-selector-or {
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+    font-size: 14px;
+    padding-top: 12px;
+}
+
+.deck-selector-new {
+    flex: 1;
+}
+
+/* 颜色选择器 */
+.color-picker-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    display: block;
+}
+
+.color-picker {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.color-option {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 3px solid transparent;
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+}
+
+.color-option.selected {
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 2px var(--card-bg);
+}
+
+/* 内容编辑区 */
+.content-editor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.content-editor-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.content-editor-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.content-editor-label .material-icons-outlined {
+    font-size: 18px;
+}
+
+/* 底部操作栏 */
+.create-card-footer {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.create-card-footer-left {
+    display: flex;
+    gap: 12px;
+}
+
+.create-card-footer-right {
+    display: flex;
+    gap: 12px;
+}
+
+/* 选项设置 */
+.options-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.option-item label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .content-editor {
+        grid-template-columns: 1fr;
+    }
+
+    .deck-selector {
+        flex-direction: column;
+    }
+
+    .deck-selector-or {
+        padding: 8px 0;
+        justify-content: center;
+    }
+
+    .create-card-footer {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .create-card-footer-left,
+    .create-card-footer-right {
+        width: 100%;
+        justify-content: center;
+    }
+}

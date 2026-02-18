@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>闪卡模块 - 知识库系统</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/flashcard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <span class="material-icons-outlined">school</span>
+                    </div>
+                    <div>
+                        <div class="logo-text">知识库</div>
+                        <div class="logo-subtitle">Knowledge Base</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <div class="nav-section-title">主菜单</div>
+                    <a href="index.html" class="nav-item">
+                        <span class="material-icons-outlined">dashboard</span>
+                        <span>仪表盘</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">功能模块</div>
+                    <a href="flashcard.html" class="nav-item active">
+                        <span class="material-icons-outlined">style</span>
+                        <span>闪卡</span>
+                    </a>
+                    <a href="focus.html" class="nav-item">
+                        <span class="material-icons-outlined">timer</span>
+                        <span>专注</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">menu_book</span>
+                        <span>文献</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">edit_note</span>
+                        <span>笔记</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">quiz</span>
+                        <span>题库</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">系统</div>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">settings</span>
+                        <span>设置</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">help_outline</span>
+                        <span>帮助</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <div class="user-name">用户</div>
+                        <div class="user-role">学习者</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="breadcrumb">
+                        <a href="index.html">首页</a>
+                        <span class="material-icons-outlined" style="font-size: 16px;">chevron_right</span>
+                        <span>闪卡</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <span class="material-icons-outlined">search</span>
+                        <input type="text" placeholder="搜索闪卡...">
+                    </div>
+                    <button class="icon-btn">
+                        <span class="material-icons-outlined">notifications_none</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 页面内容 -->
+            <div class="page-content">
+                <!-- 页面头部 -->
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <div>
+                            <h1 class="page-header-title">闪卡模块</h1>
+                            <p class="page-header-desc">智能记忆卡片，高效学习工具</p>
+                        </div>
+                    </div>
+                    <div class="page-header-actions">
+                        <a href="flashcard-create.html" class="btn btn-primary">
+                            <span class="material-icons-outlined">add</span>
+                            新建闪卡
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 功能入口 -->
+                <div class="feature-grid">
+                    <a href="flashcard-create.html" class="feature-card">
+                        <div class="feature-card-icon create">
+                            <span class="material-icons-outlined">add_circle</span>
+                        </div>
+                        <div class="feature-card-title">新建闪卡</div>
+                        <div class="feature-card-desc">创建新的学习闪卡，支持 Markdown 和数学公式</div>
+                    </a>
+
+                    <a href="flashcard-deck-create.html" class="feature-card">
+                        <div class="feature-card-icon deck">
+                            <span class="material-icons-outlined">create_new_folder</span>
+                        </div>
+                        <div class="feature-card-title">新建闪卡组</div>
+                        <div class="feature-card-desc">创建新的闪卡组，分类管理你的学习内容</div>
+                    </a>
+
+                    <a href="flashcard-review.html" class="feature-card">
+                        <div class="feature-card-icon review">
+                            <span class="material-icons-outlined">auto_stories</span>
+                        </div>
+                        <div class="feature-card-title">主动复习</div>
+                        <div class="feature-card-desc">选择特定闪卡组进行主动复习，巩固记忆</div>
+                    </a>
+
+                    <a href="flashcard-today.html" class="feature-card">
+                        <div class="feature-card-icon today">
+                            <span class="material-icons-outlined">today</span>
+                        </div>
+                        <div class="feature-card-title">今日复习</div>
+                        <div class="feature-card-desc">基于间隔重复算法，复习今日待记忆的闪卡</div>
+                    </a>
+
+                    <a href="flashcard-wrong.html" class="feature-card">
+                        <div class="feature-card-icon wrong">
+                            <span class="material-icons-outlined">error_outline</span>
+                        </div>
+                        <div class="feature-card-title">错题本</div>
+                        <div class="feature-card-desc">记录复习中的错误，针对性强化薄弱知识点</div>
+                    </a>
+
+                    <a href="flashcard-import.html" class="feature-card">
+                        <div class="feature-card-icon import">
+                            <span class="material-icons-outlined">import_export</span>
+                        </div>
+                        <div class="feature-card-title">导入导出</div>
+                        <div class="feature-card-desc">支持批量导入导出闪卡，方便数据迁移</div>
+                    </a>
+                </div>
+
+                <!-- 闪卡组列表 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="section-title">
+                            <span class="material-icons-outlined">folder</span>
+                            我的闪卡组
+                        </h3>
+                        <button class="btn btn-secondary btn-sm" onclick="loadDecks()">
+                            <span class="material-icons-outlined">refresh</span>
+                            刷新
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!-- 空状态 -->
+                        <div class="empty-decks" id="emptyDecks" style="display: none;">
+                            <div class="empty-decks-icon">
+                                <span class="material-icons-outlined">folder_open</span>
+                            </div>
+                            <div class="empty-decks-title">暂无闪卡组</div>
+                            <div class="empty-decks-text">创建你的第一个闪卡组，开始高效学习之旅</div>
+                            <a href="flashcard-deck-create.html" class="btn btn-primary">
+                                <span class="material-icons-outlined">create_new_folder</span>
+                                创建闪卡组
+                            </a>
+                        </div>
+                        <!-- 闪卡组网格 -->
+                        <div class="deck-grid" id="deckGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast 消息 -->
+    <div class="toast" id="toast">
+        <span class="material-icons-outlined">check_circle</span>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <!-- 自定义脚本 -->
+    <script src="js/flashcard.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导入导出 - 知识库系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/import-export.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <span class="material-icons-outlined">school</span>
+                    </div>
+                    <div>
+                        <div class="logo-text">知识库</div>
+                        <div class="logo-subtitle">Knowledge Base</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <div class="nav-section-title">主菜单</div>
+                    <a href="index.html" class="nav-item">
+                        <span class="material-icons-outlined">dashboard</span>
+                        <span>仪表盘</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">功能模块</div>
+                    <a href="flashcard.html" class="nav-item active">
+                        <span class="material-icons-outlined">style</span>
+                        <span>闪卡</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">系统</div>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">settings</span>
+                        <span>设置</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <div class="user-name">用户</div>
+                        <div class="user-role">学习者</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="breadcrumb">
+                        <a href="index.html">首页</a>
+                        <span class="material-icons-outlined" style="font-size: 16px;">chevron_right</span>
+                        <a href="flashcard.html">闪卡</a>
+                        <span class="material-icons-outlined" style="font-size: 16px;">chevron_right</span>
+                        <span>导入导出</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <a href="flashcard.html" class="btn btn-secondary">
+                        <span class="material-icons-outlined">arrow_back</span>
+                        返回
+                    </a>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="import-export-container">
+                    <div class="tab-container">
+                        <button class="tab-btn active" data-tab="export">
+                            <span class="material-icons-outlined">file_download</span>
+                            导出
+                        </button>
+                        <button class="tab-btn" data-tab="import">
+                            <span class="material-icons-outlined">file_upload</span>
+                            导入
+                        </button>
+                        <button class="tab-btn" data-tab="help">
+                            <span class="material-icons-outlined">help_outline</span>
+                            格式说明
+                        </button>
+                    </div>
+
+                    <!-- 导出面板 -->
+                    <div class="tab-panel active" id="export-panel">
+                        <div class="panel-card">
+                            <h2 class="panel-title">导出闪卡</h2>
+                            <p class="panel-desc">选择导出格式和模式，将闪卡数据导出为文件</p>
+                            
+                            <div class="form-group">
+                                <label class="form-label">导出格式</label>
+                                <div class="format-options">
+                                    <label class="format-option">
+                                        <input type="radio" name="export-format" value="txt" checked>
+                                        <div class="format-card">
+                                            <span class="material-icons-outlined">description</span>
+                                            <span class="format-name">TXT</span>
+                                        </div>
+                                    </label>
+                                    <label class="format-option">
+                                        <input type="radio" name="export-format" value="md">
+                                        <div class="format-card">
+                                            <span class="material-icons-outlined">article</span>
+                                            <span class="format-name">Markdown</span>
+                                        </div>
+                                    </label>
+                                    <label class="format-option">
+                                        <input type="radio" name="export-format" value="csv">
+                                        <div class="format-card">
+                                            <span class="material-icons-outlined">table_chart</span>
+                                            <span class="format-name">CSV</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">导出模式</label>
+                                <div class="mode-options">
+                                    <label class="mode-option">
+                                        <input type="radio" name="export-mode" value="simple" checked>
+                                        <div class="mode-card">
+                                            <div class="mode-header">
+                                                <span class="material-icons-outlined">style</span>
+                                                <span class="mode-name">仅闪卡</span>
+                                            </div>
+                                            <p class="mode-desc">仅导出问题和答案内容</p>
+                                        </div>
+                                    </label>
+                                    <label class="mode-option">
+                                        <input type="radio" name="export-mode" value="full">
+                                        <div class="mode-card">
+                                            <div class="mode-header">
+                                                <span class="material-icons-outlined">backup</span>
+                                                <span class="mode-name">完整数据</span>
+                                            </div>
+                                            <p class="mode-desc">包含复习进度、错题本等所有数据</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary btn-lg" onclick="exportFlashcards()">
+                                <span class="material-icons-outlined">download</span>
+                                开始导出
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 导入面板 -->
+                    <div class="tab-panel" id="import-panel">
+                        <div class="panel-card">
+                            <h2 class="panel-title">导入闪卡</h2>
+                            <p class="panel-desc">选择文件并导入闪卡数据</p>
+                            
+                            <div class="form-group">
+                                <label class="form-label">导入格式</label>
+                                <div class="format-options">
+                                    <label class="format-option">
+                                        <input type="radio" name="import-format" value="txt" checked>
+                                        <div class="format-card">
+                                            <span class="material-icons-outlined">description</span>
+                                            <span class="format-name">TXT</span>
+                                        </div>
+                                    </label>
+                                    <label class="format-option">
+                                        <input type="radio" name="import-format" value="md">
+                                        <div class="format-card">
+                                            <span class="material-icons-outlined">article</span>
+                                            <span class="format-name">Markdown</span>
+                                        </div>
+                                    </label>
+                                    <label class="format-option">
+                                        <input type="radio" name="import-format" value="csv">
+                                        <div class="format-card">
+                                            <span class="material-icons-outlined">table_chart</span>
+                                            <span class="format-name">CSV</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">导入模式</label>
+                                <div class="mode-options">
+                                    <label class="mode-option">
+                                        <input type="radio" name="import-mode" value="simple" checked>
+                                        <div class="mode-card">
+                                            <div class="mode-header">
+                                                <span class="material-icons-outlined">style</span>
+                                                <span class="mode-name">仅闪卡</span>
+                                            </div>
+                                            <p class="mode-desc">仅导入问题和答案内容</p>
+                                        </div>
+                                    </label>
+                                    <label class="mode-option">
+                                        <input type="radio" name="import-mode" value="full">
+                                        <div class="mode-card">
+                                            <div class="mode-header">
+                                                <span class="material-icons-outlined">backup</span>
+                                                <span class="mode-name">完整数据</span>
+                                            </div>
+                                            <p class="mode-desc">导入包含复习进度的完整数据</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">目标闪卡组</label>
+                                <div class="deck-options">
+                                    <label class="deck-option">
+                                        <input type="radio" name="deck-option" value="original" checked onchange="toggleDeckSelection()">
+                                        <div class="deck-option-card">
+                                            <span class="material-icons-outlined">folder_open</span>
+                                            <span class="deck-option-name">使用文件中的闪卡组</span>
+                                        </div>
+                                    </label>
+                                    <label class="deck-option">
+                                        <input type="radio" name="deck-option" value="existing" onchange="toggleDeckSelection()">
+                                        <div class="deck-option-card">
+                                            <span class="material-icons-outlined">folder</span>
+                                            <span class="deck-option-name">导入到已有闪卡组</span>
+                                        </div>
+                                    </label>
+                                    <label class="deck-option">
+                                        <input type="radio" name="deck-option" value="new" onchange="toggleDeckSelection()">
+                                        <div class="deck-option-card">
+                                            <span class="material-icons-outlined">create_new_folder</span>
+                                            <span class="deck-option-name">创建新闪卡组</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="existingDeckGroup" style="display: none;">
+                                <label class="form-label">选择闪卡组</label>
+                                <select class="form-select" id="existingDeckSelect">
+                                    <option value="">加载中...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="newDeckGroup" style="display: none;">
+                                <label class="form-label">新闪卡组名称</label>
+                                <input type="text" class="form-input" id="newDeckName" placeholder="输入新闪卡组名称">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">选择文件</label>
+                                <div class="file-upload-area" id="fileDropZone">
+                                    <input type="file" id="fileInput" accept=".txt,.md,.csv" style="display: none;">
+                                    <div class="upload-icon">
+                                        <span class="material-icons-outlined">cloud_upload</span>
+                                    </div>
+                                    <p class="upload-text">拖拽文件到此处，或点击选择文件</p>
+                                    <p class="upload-hint">支持 .txt, .md, .csv 格式</p>
+                                </div>
+                                <div class="file-info" id="fileInfo" style="display: none;">
+                                    <span class="material-icons-outlined">insert_drive_file</span>
+                                    <span id="fileName"></span>
+                                    <button class="btn btn-sm btn-secondary" onclick="clearFile()">
+                                        <span class="material-icons-outlined">close</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary btn-lg" onclick="importFlashcards()" id="importBtn" disabled>
+                                <span class="material-icons-outlined">upload</span>
+                                开始导入
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 格式说明面板 -->
+                    <div class="tab-panel" id="help-panel">
+                        <div class="panel-card">
+                            <h2 class="panel-title">格式说明</h2>
+                            <p class="panel-desc">了解各种格式的详细规范</p>
+                            <div class="format-help-tabs">
+                                <button class="help-tab-btn active" data-help="txt">TXT</button>
+                                <button class="help-tab-btn" data-help="md">Markdown</button>
+                                <button class="help-tab-btn" data-help="csv">CSV</button>
+                            </div>
+                            <div class="help-content" id="help-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast">
+        <span class="material-icons-outlined" id="toastIcon">check_circle</span>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <script src="js/import-export.js?v=2"></script>
+</body>
+</html>

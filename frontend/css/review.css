@@ -1,0 +1,438 @@
+/**
+ * 今日复习页面样式
+ */
+
+/* 复习容器 */
+.review-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 复习头部 */
+.review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+.review-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.review-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.review-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-bar-container {
+    width: 200px;
+    height: 8px;
+    background: var(--bg-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), #7C3AED);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    min-width: 60px;
+}
+
+/* 统计卡片 */
+.review-stats {
+    display: flex;
+    gap: 16px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--bg-color);
+    border-radius: var(--radius-md);
+}
+
+.stat-item .material-icons-outlined {
+    font-size: 18px;
+}
+
+.stat-item.forgot .material-icons-outlined {
+    color: var(--danger-color);
+}
+
+.stat-item.fuzzy .material-icons-outlined {
+    color: var(--warning-color);
+}
+
+.stat-item.remember .material-icons-outlined {
+    color: var(--success-color);
+}
+
+.stat-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* 闪卡展示区域 */
+.cards-display {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    min-height: 400px;
+    perspective: 1000px;
+}
+
+/* 闪卡位置 */
+.card-slot {
+    flex: 1;
+    position: relative;
+}
+
+.card-slot-label {
+    position: absolute;
+    top: -30px;
+    left: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 闪卡样式 */
+.review-card {
+    width: 100%;
+    height: 400px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease, opacity 0.3s ease, left 0.5s ease;
+}
+
+.review-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.review-card.animating {
+    transition: all 0.5s ease;
+}
+
+.review-card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+}
+
+.review-card-front {
+    background: linear-gradient(135deg, #fff, #f8fafc);
+}
+
+.review-card-back {
+    background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+    transform: rotateY(180deg);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-deck-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: var(--primary-light);
+    color: var(--primary-color);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.card-number {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.card-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+}
+
+.card-content .markdown-body {
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.card-label {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 操作按钮区域 */
+.action-area {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 40px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-color);
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: var(--transition);
+    min-width: 140px;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.action-btn.forgot {
+    border-color: var(--danger-color);
+}
+
+.action-btn.forgot:hover {
+    background: #FEE2E2;
+}
+
+.action-btn.fuzzy {
+    border-color: var(--warning-color);
+}
+
+.action-btn.fuzzy:hover {
+    background: #FEF3C7;
+}
+
+.action-btn.remember {
+    border-color: var(--success-color);
+}
+
+.action-btn.remember:hover {
+    background: #D1FAE5;
+}
+
+.action-btn .material-icons-outlined {
+    font-size: 28px;
+}
+
+.action-btn.forgot .material-icons-outlined {
+    color: var(--danger-color);
+}
+
+.action-btn.fuzzy .material-icons-outlined {
+    color: var(--warning-color);
+}
+
+.action-btn.remember .material-icons-outlined {
+    color: var(--success-color);
+}
+
+.action-btn-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.action-btn-hint {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* 完成状态 */
+.review-complete {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.complete-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+    animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.complete-icon .material-icons-outlined {
+    font-size: 60px;
+    color: var(--success-color);
+}
+
+.complete-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.complete-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+}
+
+.complete-stats {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+
+.complete-stat {
+    text-align: center;
+}
+
+.complete-stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.complete-stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* 空状态 */
+.empty-review {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-review-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.empty-review-icon .material-icons-outlined {
+    font-size: 48px;
+    color: var(--text-light);
+}
+
+.empty-review-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.empty-review-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+    .cards-display {
+        flex-direction: column;
+    }
+    
+    .review-card {
+        height: 300px;
+    }
+    
+    .action-area {
+        flex-wrap: wrap;
+    }
+    
+    .action-btn {
+        flex: 1;
+        min-width: 100px;
+        padding: 16px 20px;
+    }
+    
+    .review-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .review-stats {
+        width: 100%;
+        justify-content: center;
+    }
+}

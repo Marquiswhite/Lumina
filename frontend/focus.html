@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专注模式 - 知识库系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/focus.css">
+</head>
+<body>
+    <div class="focus-container">
+        <!-- 壁纸背景 -->
+        <div class="wallpaper" id="wallpaper"></div>
+        
+        <!-- 顶部工具栏 -->
+        <div class="focus-toolbar" id="toolbar">
+            <a href="flashcard.html" class="toolbar-btn">
+                <span class="material-icons-outlined">arrow_back</span>
+            </a>
+            <div class="toolbar-title">专注模式</div>
+            <button class="toolbar-btn" onclick="toggleSettings()">
+                <span class="material-icons-outlined">settings</span>
+            </button>
+        </div>
+        
+        <!-- 时间显示 -->
+        <div class="time-display" id="timeDisplay">
+            <div class="time-text" id="timeText">00:00:00</div>
+            <div class="date-text" id="dateText"></div>
+        </div>
+        
+        <!-- 底部控制栏 -->
+        <div class="focus-controls" id="controls">
+            <button class="control-btn" onclick="prevWallpaper()" title="上一张壁纸">
+                <span class="material-icons-outlined">chevron_left</span>
+            </button>
+            <button class="control-btn" onclick="openWallpaperGallery()" title="壁纸库">
+                <span class="material-icons-outlined">photo_library</span>
+            </button>
+            <button class="control-btn" onclick="openMusicLibrary()" title="音乐库">
+                <span class="material-icons-outlined">music_note</span>
+            </button>
+            <button class="control-btn" onclick="toggleFullscreen()" title="全屏">
+                <span class="material-icons-outlined">fullscreen</span>
+            </button>
+            <button class="control-btn" onclick="nextWallpaper()" title="下一张壁纸">
+                <span class="material-icons-outlined">chevron_right</span>
+            </button>
+        </div>
+        
+        <!-- 音乐播放器 -->
+        <div class="music-player" id="musicPlayer">
+            <div class="music-info">
+                <div class="music-title" id="musicTitle">未播放</div>
+                <div class="music-artist" id="musicArtist">-</div>
+            </div>
+            <div class="music-controls">
+                <button class="music-btn" onclick="prevTrack()" title="上一首">
+                    <span class="material-icons-outlined">skip_previous</span>
+                </button>
+                <button class="music-btn music-btn-play" onclick="togglePlay()" id="playBtn" title="播放/暂停">
+                    <span class="material-icons-outlined">play_arrow</span>
+                </button>
+                <button class="music-btn" onclick="nextTrack()" title="下一首">
+                    <span class="material-icons-outlined">skip_next</span>
+                </button>
+            </div>
+            <div class="music-progress">
+                <span class="progress-time" id="currentTime">0:00</span>
+                <input type="range" class="progress-slider" id="progressSlider" min="0" max="100" value="0">
+                <span class="progress-time" id="totalTime">0:00</span>
+            </div>
+            <div class="music-volume">
+                <button class="music-btn" onclick="toggleMute()" id="volumeBtn" title="静音">
+                    <span class="material-icons-outlined">volume_up</span>
+                </button>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
+            </div>
+            <button class="music-close" onclick="closeMusicPlayer()" title="关闭播放器">
+                <span class="material-icons-outlined">close</span>
+            </button>
+        </div>
+        
+        <audio id="audioPlayer"></audio>
+        
+        <!-- 设置面板 -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-header">
+                <h3>设置</h3>
+                <button class="close-btn" onclick="toggleSettings()">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            
+            <!-- 时间设置 -->
+            <div class="settings-section">
+                <div class="settings-section-title">时间显示</div>
+                
+                <div class="settings-group">
+                    <label class="settings-label">时间格式</label>
+                    <div class="format-options">
+                        <label class="format-option">
+                            <input type="radio" name="timeFormat" value="24" checked>
+                            <span>24小时制</span>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="timeFormat" value="12">
+                            <span>12小时制</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-label-row">
+                        <span class="settings-label">显示秒数</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="showSeconds" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-label-row">
+                        <span class="settings-label">显示日期</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="showDate" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <label class="settings-label">时间大小: <span id="sizeValue">200</span>px</label>
+                    <input type="range" class="range-slider" id="timeSize" min="80" max="400" value="200">
+                </div>
+                
+                <div class="settings-group">
+                    <label class="settings-label">时间位置</label>
+                    <div class="position-grid">
+                        <button class="position-btn" data-position="top-left" title="左上"></button>
+                        <button class="position-btn" data-position="top-center" title="上中"></button>
+                        <button class="position-btn" data-position="top-right" title="右上"></button>
+                        <button class="position-btn" data-position="center-left" title="左中"></button>
+                        <button class="position-btn active" data-position="center" title="居中"></button>
+                        <button class="position-btn" data-position="center-right" title="右中"></button>
+                        <button class="position-btn" data-position="bottom-left" title="左下"></button>
+                        <button class="position-btn" data-position="bottom-center" title="下中"></button>
+                        <button class="position-btn" data-position="bottom-right" title="右下"></button>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <label class="settings-label">文字颜色</label>
+                    <div class="color-options">
+                        <button class="color-btn active" data-color="#FFFFFF" style="background: #FFFFFF;" title="白色"></button>
+                        <button class="color-btn" data-color="#000000" style="background: #000000; border: 1px solid #333;" title="黑色"></button>
+                        <button class="color-btn" data-color="#FFD700" style="background: #FFD700;" title="金色"></button>
+                        <button class="color-btn" data-color="#00BFFF" style="background: #00BFFF;" title="天蓝"></button>
+                        <button class="color-btn" data-color="#FF6B6B" style="background: #FF6B6B;" title="珊瑚红"></button>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-label-row">
+                        <span class="settings-label">文字阴影</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="textShadow" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 壁纸循环设置 -->
+            <div class="settings-section">
+                <div class="settings-section-title">壁纸循环</div>
+                
+                <div class="settings-group">
+                    <label class="settings-label">循环模式</label>
+                    <div class="format-options">
+                        <label class="format-option">
+                            <input type="radio" name="slideshowMode" value="off" checked>
+                            <span>关闭</span>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="slideshowMode" value="sequence">
+                            <span>顺序</span>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="slideshowMode" value="random">
+                            <span>随机</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group" id="slideshowIntervalGroup" style="display: none;">
+                    <label class="settings-label">切换间隔: <span id="intervalValue">30</span>秒</label>
+                    <input type="range" class="range-slider" id="slideshowInterval" min="5" max="300" value="30">
+                </div>
+                
+                <div class="settings-group" id="slideshowSelectionGroup" style="display: none;">
+                    <label class="settings-label">循环壁纸 (点击选择)</label>
+                    <div class="slideshow-selection" id="slideshowSelection"></div>
+                </div>
+            </div>
+            
+            <!-- 音乐播放器设置 -->
+            <div class="settings-section">
+                <div class="settings-section-title">音乐播放器</div>
+                
+                <div class="settings-group">
+                    <label class="settings-label">播放器位置</label>
+                    <div class="position-grid" id="playerPositionGrid">
+                        <button class="position-btn" data-position="top-left" title="左上"></button>
+                        <button class="position-btn" data-position="top-center" title="上中"></button>
+                        <button class="position-btn" data-position="top-right" title="右上"></button>
+                        <button class="position-btn" data-position="center-left" title="左中"></button>
+                        <button class="position-btn" data-position="center" title="居中"></button>
+                        <button class="position-btn" data-position="center-right" title="右中"></button>
+                        <button class="position-btn" data-position="bottom-left" title="左下"></button>
+                        <button class="position-btn active" data-position="bottom-center" title="下中"></button>
+                        <button class="position-btn" data-position="bottom-right" title="右下"></button>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <label class="settings-label">播放器颜色</label>
+                    <div class="color-options" id="playerColorOptions">
+                        <button class="color-btn active" data-color="dark" style="background: #1e1e1e;" title="深色"></button>
+                        <button class="color-btn" data-color="light" style="background: #f5f5f5;" title="浅色"></button>
+                        <button class="color-btn" data-color="blue" style="background: #0071E3;" title="蓝色"></button>
+                        <button class="color-btn" data-color="purple" style="background: #8B5CF6;" title="紫色"></button>
+                        <button class="color-btn" data-color="green" style="background: #10B981;" title="绿色"></button>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <label class="settings-label">播放器透明度: <span id="playerOpacityValue">90</span>%</label>
+                    <input type="range" class="range-slider" id="playerOpacity" min="30" max="100" value="90">
+                </div>
+                <div class="settings-group">
+                    <div class="settings-label-row">
+                        <span class="settings-label">使用极简播放器</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="minimalPlayer">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 全屏设置 -->
+            <div class="settings-section">
+                <div class="settings-section-title">全屏模式</div>
+                
+                <div class="settings-group">
+                    <div class="settings-label-row">
+                        <span class="settings-label">全屏时自动隐藏控制</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoHideControls" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-label-row">
+                        <span class="settings-label">全屏时自动隐藏鼠标</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoHideCursor" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-label-row">
+                        <span class="settings-label">全屏时自动隐藏播放器</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoHidePlayer" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 数据管理 -->
+            <div class="settings-section">
+                <div class="settings-section-title">数据管理</div>
+                
+                <div class="settings-group">
+                    <button class="btn btn-secondary btn-block" onclick="exportWallpapers()">
+                        <span class="material-icons-outlined">download</span>
+                        导出所有壁纸
+                    </button>
+                </div>
+                
+                <div class="settings-group">
+                    <button class="btn btn-secondary btn-block" onclick="exportMusic()">
+                        <span class="material-icons-outlined">music_note</span>
+                        导出所有音乐
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 壁纸库弹窗 -->
+        <div class="wallpaper-gallery" id="wallpaperGallery">
+            <div class="gallery-overlay" onclick="closeWallpaperGallery()"></div>
+            <div class="gallery-content">
+                <div class="gallery-header">
+                    <h3>壁纸库</h3>
+                    <button class="close-btn" onclick="closeWallpaperGallery()">
+                        <span class="material-icons-outlined">close</span>
+                    </button>
+                </div>
+                <div class="gallery-body">
+                    <div class="upload-section">
+                        <label class="upload-btn">
+                            <span class="material-icons-outlined">add_photo_alternate</span>
+                            <span>上传壁纸</span>
+                            <input type="file" id="wallpaperUpload" accept="image/*" multiple style="display: none;">
+                        </label>
+                    </div>
+                    <div class="wallpaper-section">
+                        <div class="section-title">预设壁纸</div>
+                        <div class="wallpaper-grid" id="presetWallpapers"></div>
+                    </div>
+                    <div class="wallpaper-section" id="userWallpaperSection" style="display: none;">
+                        <div class="section-title">
+                            我的壁纸
+                            <button class="clear-all-btn" onclick="clearUserWallpapers()">清空全部</button>
+                        </div>
+                        <div class="wallpaper-grid" id="userWallpapers"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 音乐库弹窗 -->
+        <div class="music-library" id="musicLibrary">
+            <div class="library-overlay" onclick="closeMusicLibrary()"></div>
+            <div class="library-content">
+                <div class="library-header">
+                    <h3>音乐库</h3>
+                    <button class="close-btn" onclick="closeMusicLibrary()">
+                        <span class="material-icons-outlined">close</span>
+                    </button>
+                </div>
+                <div class="library-body">
+                    <div class="upload-section">
+                        <label class="upload-btn">
+                            <span class="material-icons-outlined">add_music</span>
+                            <span>上传音乐</span>
+                            <input type="file" id="musicUpload" accept="audio/*" multiple style="display: none;">
+                        </label>
+                    </div>
+                    <div class="music-section">
+                        <div class="section-title">预设音乐</div>
+                        <div class="music-list" id="presetMusic"></div>
+                    </div>
+                    <div class="music-section" id="userMusicSection" style="display: none;">
+                        <div class="section-title">
+                            我的音乐
+                            <button class="clear-all-btn" onclick="clearUserMusic()">清空全部</button>
+                        </div>
+                        <div class="music-list" id="userMusic"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 导出壁纸弹窗 -->
+    <div class="export-popup" id="exportWallpaperPopup">
+        <div class="export-overlay" onclick="closeExportWallpaperPopup()"></div>
+        <div class="export-content">
+            <div class="export-header">
+                <h3>导出壁纸</h3>
+                <button class="close-btn" onclick="closeExportWallpaperPopup()">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <div class="export-body">
+                <p class="export-desc">点击壁纸可单独下载，或批量下载所有壁纸</p>
+                <div class="export-actions">
+                    <button class="btn btn-primary" onclick="downloadAllWallpapers()">
+                        <span class="material-icons-outlined">download</span>
+                        批量下载所有壁纸
+                    </button>
+                </div>
+                <div class="export-grid" id="exportWallpaperGrid"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 导出音乐弹窗 -->
+    <div class="export-popup" id="exportMusicPopup">
+        <div class="export-overlay" onclick="closeExportMusicPopup()"></div>
+        <div class="export-content">
+            <div class="export-header">
+                <h3>导出音乐</h3>
+                <button class="close-btn" onclick="closeExportMusicPopup()">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <div class="export-body">
+                <p class="export-desc">点击音乐可单独下载，或批量下载所有音乐</p>
+                <div class="export-actions">
+                    <button class="btn btn-primary" onclick="downloadAllMusic()">
+                        <span class="material-icons-outlined">download</span>
+                        批量下载所有音乐
+                    </button>
+                </div>
+                <div class="export-list" id="exportMusicList"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/focus.js"></script>
+</body>
+</html>

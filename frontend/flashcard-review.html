@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主动复习 - 知识库系统</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- Highlight.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/markdown.css">
+    <link rel="stylesheet" href="css/review.css">
+    <link rel="stylesheet" href="css/practice.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <span class="material-icons-outlined">school</span>
+                    </div>
+                    <div>
+                        <div class="logo-text">知识库</div>
+                        <div class="logo-subtitle">Knowledge Base</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <div class="nav-section-title">主菜单</div>
+                    <a href="index.html" class="nav-item">
+                        <span class="material-icons-outlined">dashboard</span>
+                        <span>仪表盘</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">功能模块</div>
+                    <a href="flashcard.html" class="nav-item active">
+                        <span class="material-icons-outlined">style</span>
+                        <span>闪卡</span>
+                    </a>
+                    <a href="focus.html" class="nav-item">
+                        <span class="material-icons-outlined">timer</span>
+                        <span>专注</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">menu_book</span>
+                        <span>文献</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">edit_note</span>
+                        <span>笔记</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">quiz</span>
+                        <span>题库</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">系统</div>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">settings</span>
+                        <span>设置</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">help_outline</span>
+                        <span>帮助</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <div class="user-name">用户</div>
+                        <div class="user-role">学习者</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="breadcrumb">
+                        <a href="index.html">首页</a>
+                        <span class="material-icons-outlined" style="font-size: 16px;">chevron_right</span>
+                        <a href="flashcard.html">闪卡</a>
+                        <span class="material-icons-outlined" style="font-size: 16px;">chevron_right</span>
+                        <span>主动复习</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <a href="flashcard.html" class="btn btn-secondary btn-sm">
+                        <span class="material-icons-outlined">arrow_back</span>
+                        返回
+                    </a>
+                </div>
+            </header>
+
+            <!-- 页面内容 -->
+            <div class="page-content">
+                <div id="reviewContent">
+                    <!-- 加载中状态 -->
+                    <div class="empty-review">
+                        <div class="empty-review-icon">
+                            <span class="material-icons-outlined">hourglass_empty</span>
+                        </div>
+                        <div class="empty-review-title">正在加载...</div>
+                        <div class="empty-review-desc">请稍候</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast 消息 -->
+    <div class="toast" id="toast">
+        <span class="material-icons-outlined">check_circle</span>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <!-- 外部库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <!-- 自定义脚本 -->
+    <script src="js/markdown.js"></script>
+    <script src="js/practice.js"></script>
+</body>
+</html>

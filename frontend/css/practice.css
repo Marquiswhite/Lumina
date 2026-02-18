@@ -1,0 +1,505 @@
+/**
+ * 主动复习页面样式 - 增强版
+ */
+
+/* 选择界面 */
+.review-select {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.select-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.select-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.select-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.select-section {
+    margin-bottom: 32px;
+}
+
+.select-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.select-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.select-section-title .material-icons-outlined {
+    color: var(--primary-color);
+}
+
+.select-actions-bar {
+    display: flex;
+    gap: 8px;
+}
+
+/* 闪卡组选择网格 */
+.deck-select-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+}
+
+.deck-select-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    grid-column: span 1;
+}
+
+.deck-select-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.deck-select-card.selected {
+    border-color: var(--primary-color);
+    background: var(--primary-light);
+}
+
+.deck-select-checkbox {
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.deck-select-checkbox .material-icons-outlined {
+    font-size: 22px;
+}
+
+.deck-select-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.deck-select-icon .material-icons-outlined {
+    font-size: 20px;
+}
+
+.deck-select-info {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.deck-select-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.deck-select-count {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.deck-select-expand {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.deck-select-expand:hover {
+    background: var(--bg-color);
+    color: var(--primary-color);
+}
+
+/* 闪卡展开面板 */
+.deck-cards-panel {
+    grid-column: 1 / -1;
+    background: var(--bg-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-top: -4px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.deck-cards-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.deck-cards-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.card-select-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 13px;
+}
+
+.card-select-item:hover {
+    border-color: var(--primary-color);
+}
+
+.card-select-item.selected {
+    border-color: var(--primary-color);
+    background: var(--primary-light);
+}
+
+.card-select-item .card-check {
+    font-size: 18px;
+    color: var(--text-light);
+}
+
+.card-select-item.selected .card-check {
+    color: var(--primary-color);
+}
+
+.card-select-item .card-front {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-primary);
+}
+
+.loading-cards, .no-cards {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* 已选择统计 */
+.selected-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--primary-light);
+    border-radius: var(--radius-md);
+    margin-bottom: 24px;
+    border: 1px solid var(--primary-color);
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.summary-icon .material-icons-outlined {
+    font-size: 24px;
+}
+
+.summary-info {
+    flex: 1;
+}
+
+.summary-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.summary-title span {
+    color: var(--primary-color);
+}
+
+.summary-detail {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* 模式选择 */
+.mode-select {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.mode-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.mode-option:hover {
+    border-color: var(--primary-color);
+}
+
+.mode-option.selected {
+    border-color: var(--primary-color);
+    background: var(--primary-light);
+}
+
+.mode-option .material-icons-outlined {
+    font-size: 32px;
+    color: var(--primary-color);
+}
+
+.mode-info {
+    flex: 1;
+}
+
+.mode-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.mode-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* 选择操作按钮 */
+.select-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+/* 复习界面 */
+.review-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.review-deck-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.review-mode-badge {
+    padding: 2px 8px;
+    background: var(--primary-light);
+    color: var(--primary-color);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.stat-item.time {
+    background: #F3E8FF;
+}
+
+.stat-item.time .material-icons-outlined {
+    color: #8B5CF6;
+}
+
+/* 退出按钮 */
+.review-exit {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+/* 完成状态 */
+.complete-stats {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.complete-stat {
+    text-align: center;
+    padding: 16px;
+    background: var(--bg-color);
+    border-radius: var(--radius-md);
+}
+
+/* 复习历史 */
+.review-history {
+    margin: 32px 0;
+    text-align: left;
+}
+
+.history-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.history-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-index {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    min-width: 40px;
+}
+
+.history-front {
+    flex: 1;
+    font-size: 14px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-result {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.history-item.quality-0 .history-result {
+    background: #FEE2E2;
+    color: var(--danger-color);
+}
+
+.history-item.quality-1 .history-result {
+    background: #FEF3C7;
+    color: var(--warning-color);
+}
+
+.history-item.quality-2 .history-result {
+    background: #D1FAE5;
+    color: var(--success-color);
+}
+
+.complete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* 按钮样式 */
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.btn-text:hover {
+    text-decoration: underline;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .deck-select-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .deck-cards-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .mode-select {
+        grid-template-columns: 1fr;
+    }
+    
+    .complete-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .select-actions {
+        flex-direction: column;
+    }
+    
+    .select-actions .btn {
+        width: 100%;
+    }
+    
+    .select-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}

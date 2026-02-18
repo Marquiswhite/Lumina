@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识库系统 - 智能学习管理平台</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <span class="material-icons-outlined">school</span>
+                    </div>
+                    <div>
+                        <div class="logo-text">知识库</div>
+                        <div class="logo-subtitle">Knowledge Base</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <div class="nav-section-title">主菜单</div>
+                    <a href="index.html" class="nav-item active">
+                        <span class="material-icons-outlined">dashboard</span>
+                        <span>仪表盘</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">功能模块</div>
+                    <a href="flashcard.html" class="nav-item">
+                        <span class="material-icons-outlined">style</span>
+                        <span>闪卡</span>
+                    </a>
+                    <a href="focus.html" class="nav-item">
+                        <span class="material-icons-outlined">timer</span>
+                        <span>专注</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">menu_book</span>
+                        <span>文献</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">edit_note</span>
+                        <span>笔记</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">quiz</span>
+                        <span>题库</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">系统</div>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">settings</span>
+                        <span>设置</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="material-icons-outlined">help_outline</span>
+                        <span>帮助</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <div class="user-name">用户</div>
+                        <div class="user-role">学习者</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h1 class="page-title">仪表盘</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <span class="material-icons-outlined">search</span>
+                        <input type="text" placeholder="搜索...">
+                    </div>
+                    <button class="icon-btn">
+                        <span class="material-icons-outlined">notifications_none</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="icon-btn">
+                        <span class="material-icons-outlined">settings</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 页面内容 -->
+            <div class="page-content">
+                <!-- 欢迎区域 -->
+                <div class="welcome-section">
+                    <div class="welcome-content">
+                        <h2 class="welcome-title">欢迎回来！</h2>
+                        <p class="welcome-subtitle">今天是个学习的好日子，开始你的知识探索之旅吧</p>
+                        <div class="welcome-stats">
+                            <div class="welcome-stat">
+                                <div class="welcome-stat-value">0</div>
+                                <div class="welcome-stat-label">待复习闪卡</div>
+                            </div>
+                            <div class="welcome-stat">
+                                <div class="welcome-stat-value">0h</div>
+                                <div class="welcome-stat-label">今日专注</div>
+                            </div>
+                            <div class="welcome-stat">
+                                <div class="welcome-stat-value">0</div>
+                                <div class="welcome-stat-label">学习天数</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 统计卡片 -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon flashcard">
+                                <span class="material-icons-outlined">style</span>
+                            </div>
+                            <div class="stat-card-trend up">
+                                <span class="material-icons-outlined" style="font-size: 16px;">trending_up</span>
+                                <span>+0%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card-value">0</div>
+                        <div class="stat-card-label">闪卡总数</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon focus">
+                                <span class="material-icons-outlined">timer</span>
+                            </div>
+                            <div class="stat-card-trend up">
+                                <span class="material-icons-outlined" style="font-size: 16px;">trending_up</span>
+                                <span>+0%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card-value">0h</div>
+                        <div class="stat-card-label">累计专注</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon literature">
+                                <span class="material-icons-outlined">menu_book</span>
+                            </div>
+                            <div class="stat-card-trend up">
+                                <span class="material-icons-outlined" style="font-size: 16px;">trending_up</span>
+                                <span>+0%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card-value">0</div>
+                        <div class="stat-card-label">文献数量</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon notes">
+                                <span class="material-icons-outlined">edit_note</span>
+                            </div>
+                            <div class="stat-card-trend up">
+                                <span class="material-icons-outlined" style="font-size: 16px;">trending_up</span>
+                                <span>+0%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card-value">0</div>
+                        <div class="stat-card-label">笔记数量</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon questions">
+                                <span class="material-icons-outlined">quiz</span>
+                            </div>
+                            <div class="stat-card-trend up">
+                                <span class="material-icons-outlined" style="font-size: 16px;">trending_up</span>
+                                <span>+0%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card-value">0</div>
+                        <div class="stat-card-label">题目数量</div>
+                    </div>
+                </div>
+
+                <!-- 内容网格 -->
+                <div class="content-grid">
+                    <!-- 快捷操作 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">快捷操作</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-actions">
+                                <a href="flashcard-create.html" class="quick-action-btn">
+                                    <span class="material-icons-outlined">add_circle</span>
+                                    <span>新建闪卡</span>
+                                </a>
+                                <a href="#" class="quick-action-btn">
+                                    <span class="material-icons-outlined">play_circle</span>
+                                    <span>开始专注</span>
+                                </a>
+                                <a href="#" class="quick-action-btn">
+                                    <span class="material-icons-outlined">note_add</span>
+                                    <span>新建笔记</span>
+                                </a>
+                                <a href="#" class="quick-action-btn">
+                                    <span class="material-icons-outlined">upload_file</span>
+                                    <span>上传文献</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 最近活动 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">最近活动</h3>
+                            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">
+                                查看全部
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="empty-state" style="padding: 24px;">
+                                <div class="empty-state-icon">
+                                    <span class="material-icons-outlined">history</span>
+                                </div>
+                                <div class="empty-state-title">暂无活动记录</div>
+                                <div class="empty-state-text">开始使用系统后，这里会显示你的学习活动</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 自定义脚本 -->
+    <script src="js/index.js"></script>
+</body>
+</html>
